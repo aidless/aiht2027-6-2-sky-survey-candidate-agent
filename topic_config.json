@@ -1,0 +1,19 @@
+{
+  "code": "6.2",
+  "title": "面向空间巡天候选体筛选与后随观测规划的天文科学智能体",
+  "direction": "方向六 · AI for Science",
+  "required_packages": [
+    "astropy",
+    "numpy",
+    "pandas"
+  ],
+  "required_commands": [
+    "git"
+  ],
+  "required_paths": [
+    "data/survey"
+  ],
+  "hardware_notes": [
+    "巡天数据与望远镜机时约束待向 Mentor 确认"
+  ]
+}
