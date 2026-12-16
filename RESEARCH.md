@@ -67,3 +67,13 @@
 - 判据硬门：筛选不赢星表交叉+简单阈值证伪复杂筛选声称；规划不赢贪心/随机排序基线证伪规划收益；无可信标注停冒烟级不外推。
 - 当前阻塞/下一步：系外行星与休眠黑洞候选分属两条数据链，ZTF 暂现流不能等同；候选定义、标注来源与机时参数无公开口径，待 Mentor 确认。
 - 依据：本地五簇深挖档案 `aiht2027-research/dossiers/science-cluster.md §2.2`（外部数字仅引用其中已核验标注者，未核实项不得引用）。本节是研究设计回写，不代表核心原型已完成。
+
+## 本轮实测（2026-12-16 全做批次二）
+
+- 取数尝试（限时）：web_search 核验后 curl 实测——ZTF 公开存档索引可达、单夜 tar.gz 约 12.5GB（`Content-Length` 实测），流式可列首批 `.avro` 文件名，但 Avro 解码不在「标准库+numpy」约束内且无金标准标签；ALeRCE `ztf/v1/objects` 接口两次超时空响应；Fink 数据传输需认证客户端、Lasair 需 token，按派单跳过。
+- **降级合成**：`DATA_NATURE=SYNTHETIC` 告警流生成器（star/variable/transient/moving 混合 0.62/0.23/0.07/0.08，特征分布与星表版本 `SYNTHETIC-CATALOG-v1-20261216` 在 `src/screening.py` 显式声明），全程标注合成、不得冒充真实候选。
+- 管线：星表交叉硬过滤（版本不符抛错）+ 阈值基线；声称组=星表过滤+手写逻辑回归（无 sklearn）。时间切分（cut_night=14）：train 2487 条、test 393 条、跨界天体剔除 186、两集天体零重叠（断言）。
+- 筛选（天体级，test）：基线 P=0.45/R=0.90/F1=0.600；声称组 P=1.0/R=0.40/F1=0.571 → **`screening_claim_established=false`「筛选声称未成立」**（逻辑回归在该合成分布上以精度换召回，F1 未赢基线）。分层：基线对 variable 误筛率 0.333、对 transient 召回 0.90；声称组 transient 召回 0.40、其余三类误筛 0。
+- 规划（与筛选分开验收，night>=18 入选池、预算 240 分钟/夜）：贪心按概率序单位机时有效 0.786 vs 随机 20 次均值 0.961（用时 229/240 分）→ **`planning_claim_established=false`「规划收益声称未成立」**（高概率暂现源偏暗、曝光长，按概率贪心不等于按效率）。两组证伪字段均如实输出，未凑正结论。
+- 验收：`python3 -m unittest discover -s tests -v` 12 tests OK（新增时间切分无跨集/星表版本固定/预算不超/证伪构造例）；`python3 scripts/run_demo.py` 落盘 `results/demo.json`（含取数尝试记录、切分、双验收与证伪字段）。未做 git commit/push。
+- 未验证：真实分布、金标准标注、真实机时参数均待 Mentor；合成数字不得外推为科学结论。

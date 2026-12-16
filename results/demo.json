@@ -1,0 +1,150 @@
+{
+  "topic": "6.2",
+  "data_nature": "SYNTHETIC",
+  "warning": "SYNTHETIC 合成告警流，仅校准管线，不得冒充真实候选；真实分布/金标准待 Mentor 口径",
+  "data_source_attempts": [
+    {
+      "source": "ZTF public archive (ztf.uw.edu/alerts/public)",
+      "url": "https://ztf.uw.edu/alerts/public/",
+      "result": "索引可达；单夜 tar.gz 约 12.5GB(Content-Length 实测)，流式可列首批 .avro 文件名，但 Avro 解码不在标准库+numpy 约束内，且无金标准标签"
+    },
+    {
+      "source": "ALeRCE ZTF Database API (api.alerce.online/ztf/v1/objects)",
+      "url": "https://api.alerce.online/ztf/v1/objects/?limit=3",
+      "result": "308 到尾斜杠后仍超时/空响应（--max-time 25 两次），限时内未取到样本"
+    },
+    {
+      "source": "Fink broker",
+      "url": "https://ztf.fink-broker.org/about",
+      "result": "数据传输需 fink-client 认证（文档口径），无 token 跳过（按派单要求）"
+    },
+    {
+      "source": "Lasair",
+      "url": "https://lasair.readthedocs.io/en/main/quickstart.html",
+      "result": "需 token，按派单要求跳过"
+    },
+    {
+      "result": "降级合成告警流（SYNTHETIC），全程标注，不得冒充真实候选"
+    }
+  ],
+  "catalog_version": "SYNTHETIC-CATALOG-v1-20261216",
+  "generator": {
+    "seed": 42,
+    "n_objects": 600,
+    "n_nights": 20,
+    "class_mix": {
+      "star": 0.62,
+      "variable": 0.23,
+      "transient": 0.07,
+      "moving": 0.08
+    }
+  },
+  "split": {
+    "cut_night": 14,
+    "train_n": 2487,
+    "test_n": 393,
+    "crossing_objects_dropped_from_test": 186,
+    "train_max_night": 13,
+    "test_min_night": 14,
+    "object_overlap": 0
+  },
+  "screening": {
+    "baseline_catalog_plus_thresholds": {
+      "tp_objects": 9,
+      "fp_objects": 11,
+      "fn_objects": 1,
+      "true_candidate_objects": 10,
+      "pred_objects": 20,
+      "precision": 0.45,
+      "recall": 0.9,
+      "f1": 0.6
+    },
+    "claimed_catalog_plus_logistic": {
+      "tp_objects": 4,
+      "fp_objects": 0,
+      "fn_objects": 6,
+      "true_candidate_objects": 10,
+      "pred_objects": 4,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.571429
+    },
+    "baseline_stratified": {
+      "star": {
+        "objects": 44,
+        "predicted_candidate": 4,
+        "rate": 0.090909
+      },
+      "variable": {
+        "objects": 21,
+        "predicted_candidate": 7,
+        "rate": 0.333333
+      },
+      "transient": {
+        "objects": 10,
+        "predicted_candidate": 9,
+        "rate": 0.9
+      },
+      "moving": {
+        "objects": 5,
+        "predicted_candidate": 0,
+        "rate": 0.0
+      }
+    },
+    "claimed_stratified": {
+      "star": {
+        "objects": 44,
+        "predicted_candidate": 0,
+        "rate": 0.0
+      },
+      "variable": {
+        "objects": 21,
+        "predicted_candidate": 0,
+        "rate": 0.0
+      },
+      "transient": {
+        "objects": 10,
+        "predicted_candidate": 4,
+        "rate": 0.4
+      },
+      "moving": {
+        "objects": 5,
+        "predicted_candidate": 0,
+        "rate": 0.0
+      }
+    },
+    "falsification": {
+      "baseline_f1": 0.6,
+      "claimed_f1": 0.571429,
+      "screening_claim_established": false,
+      "verdict": "筛选声称未成立（不赢星表+阈值基线）"
+    }
+  },
+  "planning": {
+    "pool": "声称组入选且 night>=18 的告警条",
+    "pool_n": 7,
+    "budget_minutes_per_night": 240,
+    "greedy": {
+      "order": "greedy",
+      "scheduled_objects": [
+        "SYN-TR-00361",
+        "SYN-TR-00445",
+        "SYN-TR-00445"
+      ],
+      "scheduled_n": 3,
+      "effective_true_candidates": 3,
+      "used_minutes": 229,
+      "budget_minutes": 240,
+      "budget_respected": true,
+      "effective_per_telescope_hour": 0.786026
+    },
+    "random_trials_20_mean_per_hour": 0.96074,
+    "falsification": {
+      "greedy_per_hour": 0.786026,
+      "random_mean_per_hour": 0.96074,
+      "planning_claim_established": false,
+      "verdict": "规划收益声称未成立（不赢随机排序基线）"
+    }
+  },
+  "acceptance_separate": "筛选与规划分开验收：上两节分别有证伪字段"
+}
