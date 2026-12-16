@@ -1,0 +1,136 @@
+{
+  "topic": "6.2",
+  "data_nature": "REAL_ZTF_PUBLIC_SAMPLE_NO_LABELS",
+  "marking": "真实样本无标签，只做管线实证，不报 Precision/Recall",
+  "sources": [
+    {
+      "file": "3256082470215015180.avro",
+      "source_archive_url": "https://ztf.uw.edu/alerts/public/ztf_public_20251201.tar.gz",
+      "archive_content_length_bytes": 6947114781,
+      "member_in_archive": "3256082470215015180.avro",
+      "bytes": 75333,
+      "sha256": "0b03bd2b4bfefe5381365f66b1fe241ab940a0a1b7c8810308afd03ec77fbe26",
+      "records_decoded": 1
+    },
+    {
+      "file": "3256082470215015193.avro",
+      "source_archive_url": "https://ztf.uw.edu/alerts/public/ztf_public_20251201.tar.gz",
+      "archive_content_length_bytes": 6947114781,
+      "member_in_archive": "3256082470215015193.avro",
+      "bytes": 75440,
+      "sha256": "c10a8e80377e9f49c93b90a07e1b708d2bf352ec342e2f78938b6902196531e6",
+      "records_decoded": 1
+    },
+    {
+      "file": "3256082470515015131.avro",
+      "source_archive_url": "https://ztf.uw.edu/alerts/public/ztf_public_20251201.tar.gz",
+      "archive_content_length_bytes": 6947114781,
+      "member_in_archive": "3256082470515015131.avro",
+      "bytes": 71255,
+      "sha256": "7fe863de05ee7614dfd21aaa367915cac74d4ab02c30e67b73286b9a5f341928",
+      "records_decoded": 1
+    }
+  ],
+  "n_alerts": 3,
+  "field_mapping": "src/ztf_ingest.py 模块 docstring 映射表（color=None 单历元无颜色；motion 真实样本上 MOTION_UNAVAILABLE：prv 历史 ra/dec 实测为 null，置 None 不编造；运动维由 ssdistnr 规则承担）",
+  "catalog_policy": "真实星表交叉不可得（仓内 SYNTHETIC-CATALOG 与真实坐标不可比）；以告警内嵌 distnr/magnr 近邻作 CATALOG_PROXY_FROM_ALERT 代理交叉，见 ztf_ingest docstring",
+  "screening_thresholds": {
+    "mag_max": 21.5,
+    "motion_max_arcsec_per_day": 5.0,
+    "rb_min": 0.5,
+    "distnr_max_arcsec": 2.0
+  },
+  "decision_distribution": {
+    "REJECT_CATALOG_PROXY": 3
+  },
+  "decisions": [
+    {
+      "object_id": "ZTF20abiqolp",
+      "candid": 3256082470215015180,
+      "jd": 2461010.5824769,
+      "decision": "REJECT_CATALOG_PROXY",
+      "advisories": [
+        "COLOR_UNAVAILABLE",
+        "MOTION_UNAVAILABLE"
+      ],
+      "input": {
+        "mag": 16.106679916381836,
+        "color": null,
+        "motion": null,
+        "ndethist": 13,
+        "rb": 0.4114285707473755,
+        "distnr": 0.6610903143882751,
+        "magnr": 13.60099983215332,
+        "classtar": 0.9959999918937683,
+        "ssdistnr": -999.0,
+        "isdiffpos": "t",
+        "catalog_marking": "CATALOG_PROXY_FROM_ALERT（真实星表交叉不可得，见 docstring）"
+      }
+    },
+    {
+      "object_id": "ZTF18acienty",
+      "candid": 3256082470215015193,
+      "jd": 2461010.5824769,
+      "decision": "REJECT_CATALOG_PROXY",
+      "advisories": [
+        "COLOR_UNAVAILABLE",
+        "MOTION_UNAVAILABLE"
+      ],
+      "input": {
+        "mag": 15.361680030822754,
+        "color": null,
+        "motion": null,
+        "ndethist": 12,
+        "rb": 0.29571428894996643,
+        "distnr": 1.1920684576034546,
+        "magnr": 12.803999900817871,
+        "classtar": 0.996999979019165,
+        "ssdistnr": -999.0,
+        "isdiffpos": "t",
+        "catalog_marking": "CATALOG_PROXY_FROM_ALERT（真实星表交叉不可得，见 docstring）"
+      }
+    },
+    {
+      "object_id": "ZTF18acifgkh",
+      "candid": 3256082470515015131,
+      "jd": 2461010.5824769,
+      "decision": "REJECT_CATALOG_PROXY",
+      "advisories": [
+        "COLOR_UNAVAILABLE",
+        "MOTION_UNAVAILABLE"
+      ],
+      "input": {
+        "mag": 16.805517196655273,
+        "color": null,
+        "motion": null,
+        "ndethist": 7,
+        "rb": 0.4514285624027252,
+        "distnr": 0.7567512392997742,
+        "magnr": 14.12299919128418,
+        "classtar": 0.9549999833106995,
+        "ssdistnr": -999.0,
+        "isdiffpos": "t",
+        "catalog_marking": "CATALOG_PROXY_FROM_ALERT（真实星表交叉不可得，见 docstring）"
+      }
+    }
+  ],
+  "access_attempts": [
+    {
+      "attempt": "curl 索引 https://ztf.uw.edu/alerts/public/ 列目录",
+      "result": "HTTP 200，索引 3127 个条目全为整夜 tar.gz（ztf_public_<date>.tar.gz）+ MD5SUMS/VALIDATE；无单个 .avro 直链、无子目录"
+    },
+    {
+      "attempt": "HEAD 单文件直链猜测 https://ztf.uw.edu/alerts/public/ztf_public_20251201.tar.gz",
+      "result": "HTTP 200 Content-Length=6947114781；索引内亦无 pub/YYYY.../ztf_*.avro 式路径，直链拼法不存在"
+    },
+    {
+      "attempt": "流式抽取：curl 该 tar.gz | tar 头部成员抽前若干 .avro 后中止下载",
+      "result": "成功：gzip 流头部即按序含 .avro 成员（每条约 63~75KB），无需下载整包；本轮完整解出 12 条，交付统计用按成员顺序前 3 条"
+    },
+    {
+      "attempt": "解码：隔离 venv /tmp/opencode/avro-venv 的 apache-avro 1.12.2",
+      "result": "成功：每文件 1 条记录，顶层字段与 candidate 子字段见 src/ztf_ingest.py 映射表"
+    }
+  ],
+  "note": "阈值为透明过滤口径（与合成基线同数值者已断言对齐），非本仓调优；rb_min=0.5 为常规 real-bogus 过滤口径。样本取自 tar 成员顺序前 3，未按裁决结果挑选。"
+}
